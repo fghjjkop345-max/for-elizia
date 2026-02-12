@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Chaos 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9ecf, #ff4d88);
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+.container {
+    background: #f5f5f5;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    text-align: center;
+    width: 420px;
+    min-height: 550px;
+    position: relative;
+    overflow: hidden;
+}
+
+h1 { color: #ff2e63; }
+
+button {
+    padding: 12px 25px;
+    font-size: 1em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* TIMER BAR */
+.progress-container {
+    width: 100%;
+    height: 20px;
+    background: #ddd;
+    border-radius: 20px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 100%;
+    background: #ff2e63;
+    transition: width 2s linear;
+}
+
+/* Sections */
+#valentineSection { display: none; }
+
+.buttons {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    margin-top: 20px;
+}
+
+#yesBtn, #noBtn {
+    position: absolute;
+}
+
+#yesBtn {
+    background: #ff2e63;
+    color: white;
+    left: 60px;
+    top: 80px;
+}
+
+#noBtn {
+    background: #333;
+    color: white;
+    left: 230px;
+    top: 80px;
+}
+
+.phone {
+    width: 260px;
+    height: 460px;
+    border: 12px solid black;
+    border-radius: 40px;
+    overflow: hidden;
+    margin: 20px auto 0 auto;
+    background: black;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#videoSection { display: none; }
+
+.troll-buttons {
+    position: relative;
+    height: 150px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- CLICK GAME -->
+    <div id="clickGame">
+        <h1>CLICK AS FAST AS YOU CAN IN 2 SECONDS!! 🖱️🔥</h1>
+        <h2 id="counter">Clicks: 0</h2>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <button id="clickBtn" style="margin-top:20px;background:#ff2e63;color:white;">
+            START CLICKING
+        </button>
+    </div>
+
+    <!-- VALENTINE SECTION -->
+    <div id="valentineSection">
+        <h1>Elizia will You Be My Valentine? 💕</h1>
+
+        <div class="buttons">
+            <button id="yesBtn">Yes 💖</button>
+            <button id="noBtn">No 😢</button>
+        </div>
+
+        <div id="videoSection">
+            <h2>BEST DECISION EVER 🥰💞</h2>
+            <div class="phone">
+                <video id="valVideo" controls>
+                    <source src="phoneplayer.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+/* CLICKING GAME */
+let clicks = 0;
+let gameStarted = false;
+
+const clickBtn = document.getElementById("clickBtn");
+const counter = document.getElementById("counter");
+const clickGame = document.getElementById("clickGame");
+const valentineSection = document.getElementById("valentineSection");
+const progressBar = document.getElementById("progressBar");
+
+clickBtn.addEventListener("click", () => {
+    if (!gameStarted) {
+        gameStarted = true;
+        progressBar.style.width = "0%";
+        clickBtn.innerText = "CLICK FAST!!!";
+        setTimeout(endGame, 2000);
+    }
+    clicks++;
+    counter.innerText = "Clicks: " + clicks;
+});
+
+function endGame() {
+    clickBtn.disabled = true;
+
+    clickGame.innerHTML = `
+        <h1>WOW 200 CLICKS IN 2 SECONDS?? 😳🔥</h1>
+        <h2>ahhh you wish you were that fast HAHAHA 😂</h2>
+
+        <div class="troll-buttons">
+            <button id="tryAgainBtn" style="position:absolute; left:40px;">
+                Try Again 🔁
+            </button>
+            <button id="nextPageBtn" style="position:absolute; right:40px; background:#ff2e63; color:white;">
+                Next Page ➡️
+            </button>
+        </div>
+    `;
+
+    const tryAgainBtn = document.getElementById("tryAgainBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+
+    const trollTexts = [
+        "NO not again 😭",
+        "Why click this??",
+        "Click the other button 🙄",
+        "Stopppp",
+        "Not this one 😤",
+        "Wrong choice 😂"
+    ];
+
+    function moveTryAgain() {
+        const container = tryAgainBtn.parentElement;
+        const maxX = container.clientWidth - tryAgainBtn.offsetWidth;
+        const maxY = container.clientHeight - tryAgainBtn.offsetHeight;
+
+        tryAgainBtn.style.left = Math.random() * maxX + "px";
+        tryAgainBtn.style.top = Math.random() * maxY + "px";
+
+        tryAgainBtn.innerText =
+            trollTexts[Math.floor(Math.random() * trollTexts.length)];
+    }
+
+    tryAgainBtn.addEventListener("mouseenter", moveTryAgain);
+
+    nextPageBtn.addEventListener("click", () => {
+        clickGame.style.display = "none";
+        valentineSection.style.display = "block";
+    });
+}
+
+/* VALENTINE BUTTONS */
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const buttons = document.querySelector(".buttons");
+const videoSection = document.getElementById("videoSection");
+const video = document.getElementById("valVideo");
+
+let yesScale = 1;
+
+const noTexts = [
+    "Are you sure? 😭",
+    "Really??? 🥺",
+    "Think again 😢",
+    "Don't break my heart 💔",
+    "Last chance 😳",
+    "Please?? 🥹",
+    "Why you like this 😭"
+];
+
+function moveNoButton() {
+    const maxX = buttons.clientWidth - noBtn.offsetWidth;
+    const maxY = buttons.clientHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+
+    noBtn.innerText = noTexts[Math.floor(Math.random() * noTexts.length)];
+
+    yesScale += 0.1;
+    yesBtn.style.transform = `scale(${yesScale})`;
+}
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+
+yesBtn.addEventListener("click", () => {
+    buttons.style.display = "none";
+    videoSection.style.display = "block";
+    video.play();
+});
+</script>
+
+</body>
+</html>
